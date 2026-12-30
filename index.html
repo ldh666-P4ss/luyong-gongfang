@@ -46,10 +46,13 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .need .ok{color:#fff;background:#58C94C;border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:2px;box-shadow:0 1px 3px rgba(40,140,50,.5)}
 .need .emo{font-size:16px}
 .order .foot{display:flex;gap:4px;margin-top:auto}
-.deliverBtn{flex:1;border:none;border-radius:10px;padding:6px 2px;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(180deg,#7ed491,#58C94C);box-shadow:0 3px 0 #3d8b4f}
+.deliverBtn{flex:1;min-height:44px;border:none;border-radius:12px;padding:8px 2px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#7ed491,#58C94C);box-shadow:0 3px 0 #3d8b4f;white-space:nowrap}
 .deliverBtn:disabled{background:#d8c9a8;box-shadow:0 3px 0 #b8a67e;color:#8a7648}
-.refreshBtn{border:2px solid #e8c07a;background:#fff8e6;border-radius:10px;font-size:11px;font-weight:900;color:#a97c3f;padding:0 7px}
-.tag{position:absolute;top:-9px;right:6px;font-size:10px;font-weight:900;color:#fff;background:#e05252;border-radius:99px;padding:1px 8px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.order.ready .deliverBtn{animation:readyPulse 1s ease-in-out infinite}
+@keyframes readyPulse{0%,100%{transform:scale(1);box-shadow:0 3px 0 #3d8b4f,0 0 0 0 rgba(88,201,76,.55)}50%{transform:scale(1.05);box-shadow:0 3px 0 #3d8b4f,0 0 0 7px rgba(88,201,76,0)}}
+.refreshBtn{position:absolute;top:4px;right:4px;z-index:2;border:2px solid #e8c07a;background:#fff8e6;border-radius:9px;font-size:10px;font-weight:900;color:#a97c3f;padding:3px 6px;white-space:nowrap}
+.order .from{padding-right:46px}
+.tag{position:absolute;top:-9px;left:6px;font-size:10px;font-weight:900;color:#fff;background:#e05252;border-radius:99px;padding:1px 8px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .tag.daily{background:#5b8def}
 #hint{margin-top:8px;text-align:center;font-size:13px;font-weight:900;color:#7a4a16;background:rgba(255,248,230,.9);border:1.5px dashed #d9a45b;border-radius:12px;padding:5px 8px;min-height:30px}
 #boardWrap{margin-top:8px;background:linear-gradient(180deg,rgba(214,178,116,.85),rgba(196,152,84,.9));border:3px solid #a97c3f;border-radius:20px;padding:7px;box-shadow:inset 0 2px 8px rgba(90,55,10,.45),0 4px 12px rgba(160,100,25,.3)}
@@ -117,6 +120,8 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .dexItem.locked{filter:grayscale(1);opacity:.45}
 .fly{position:fixed;z-index:70;pointer-events:none;font-size:30px;transition:all .55s cubic-bezier(.3,.7,.4,1)}
 .cell{touch-action:none}
+#board{touch-action:none;-webkit-user-drag:none}
+.cell img.ico{-webkit-user-drag:none;user-drag:none}
 .cell.bubble{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(170,220,255,.55) 60%,rgba(120,190,240,.75));border:2px solid rgba(140,205,250,.9);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .cell.bubble .bCost{font-size:9px;font-weight:900;color:#1d6fb8}
@@ -144,7 +149,38 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .genBtn .chargeFill{height:100%;background:#fff;border-radius:99px;transition:width .3s}
 .tag.rush{background:#f08a4b}
 footer{text-align:center;font-size:11px;color:#a97c3f;margin-top:10px;font-weight:700}
-@media(max-height:760px){.cell .ico{font-size:22px}#customerImg{width:46px}.order .title{min-height:22px;font-size:11px}#decor{margin-top:5px;padding:2px 8px}#decor .dItem{font-size:14px}.stashSlot{min-height:38px}.stashSlot img.ico{width:26px;height:26px}.genBtn{padding:5px 4px 5px}.genBtn .gIcoImg{width:34px;height:34px}#hint{min-height:26px;padding:3px 8px;margin-top:6px}#stageBar{margin-top:6px;padding:4px 10px}#orders{margin-top:10px}#boardWrap{margin-top:6px;padding:6px}#selBar{min-height:30px;margin-top:5px}#stash{margin-top:5px}#gens{margin-top:6px}#nav{margin-top:6px}.navBtn{padding:5px 2px}footer{display:none}}
+/* 手机一屏压缩：850 以下紧凑排版，760 以下收起装修条/委托人、棋盘按视口高限宽 */
+@media(max-height:850px){
+#app{padding-top:6px;padding-bottom:6px}
+h1{font-size:15px;padding:4px 9px}.res span{padding:3px 8px 3px 20px;font-size:14px}.res small{display:none}
+#stageBar{margin-top:6px;padding:4px 9px}#companyLine{font-size:12px}
+#stamps{margin-top:3px}.stamp{padding:1px 0;font-size:10px}
+#stageProg{height:5px;margin-top:4px}
+#decor{margin-top:5px;padding:2px 8px}#decor .dItem{font-size:14px}#decor .dTitle{font-size:9px}
+#orders{margin-top:11px;gap:6px}#customerImg{width:36px;max-height:90px;object-fit:contain}
+.need .needNm{display:none}
+.order{padding:5px 6px;gap:2px}.order .title{display:none}
+.need{font-size:10px}.need img{width:20px;height:20px}
+#hint{margin-top:6px;min-height:24px;padding:3px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#boardWrap{margin-top:6px;padding:6px;width:min(100%,calc((100dvh - 478px)*0.97));margin-left:auto;margin-right:auto}
+#selBar{margin-top:6px;min-height:34px;height:34px}
+#selInfo{font-size:11px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smallBtn{padding:0 9px;font-size:12px;white-space:nowrap}
+#stash{margin-top:6px}.stashSlot{min-height:36px}.stashSlot img.ico{width:24px;height:24px}.stashSlot .nm{display:none}
+#gens{margin-top:6px}
+.genBtn{padding:5px 4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:5px}
+.genBtn .gIcoImg{width:30px;height:30px;margin:0}.genBtn .gIco{font-size:20px}
+.genBtn .gNm{font-size:12px;margin:0}.genBtn .gSub{font-size:9px;flex-basis:100%}
+.genBtn .chargeBar{flex-basis:100%;margin-top:3px}
+#nav{margin-top:6px}.navBtn{padding:6px 1px;font-size:10px;white-space:nowrap}
+footer{display:none}}
+@media(max-height:760px){
+#decor{display:none}#customerImg{display:none}
+#boardWrap{width:min(100%,calc((100dvh - 440px)*0.97))}
+.cell .nm{display:none}.cell img.ico{height:88%}.cell .ico{font-size:20px}
+.stashSlot{min-height:32px}#stash .sTitle{display:none}
+.genBtn .gIcoImg{width:26px;height:26px}
+.navBtn{padding:5px 2px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -916,7 +952,7 @@ function comboHit() {
 function itemHTML(c, l, cls) {
   const it = CONFIG.chains[c].items[l];
   if (it.img && it.img.indexOf("__IMG") !== 0)
-    return '<img class="ico ' + (cls || "") + '" src="' + it.img + '" alt="' + it.name + '">';
+    return '<img class="ico ' + (cls || "") + '" draggable="false" src="' + it.img + '" alt="' + it.name + '">';
   return '<span class="ico ' + (cls || "") + '">' + it.ico + "</span>";
 }
 function hintText() {
@@ -978,7 +1014,8 @@ function render() {
     const needs = o.needs.map(n => {
       const have = Rules.countOnBoard(state, n[0], n[1]);
       return '<span class="need' + (have >= n[2] ? " have" : "") + '">' + itemHTML(n[0], n[1]) +
-        CONFIG.chains[n[0]].items[n[1]].name + " " + Math.min(have, n[2]) + "/" + n[2] +
+        '<span class="needNm">' + CONFIG.chains[n[0]].items[n[1]].name + "</span> " +
+        Math.min(have, n[2]) + "/" + n[2] +
         (have >= n[2] ? '<b class="ok">✓</b>' : "") + "</span>";
     }).join("");
     const cd = state.refreshAt[slot] - Date.now();
@@ -1246,70 +1283,102 @@ function clickGen(c) {
   afterAction();
   if (state.energy === 0) setTimeout(energyModal, 350);
 }
-let suppressClick = false;
+let suppressClick = false, dragActive = false;
 $("board").addEventListener("click", e => {
   if (suppressClick) { suppressClick = false; return; }
   const t = e.target.closest ? e.target.closest("[data-cell]") : null;
   if (t) clickCell(Number(t.dataset.cell));
 });
-/* 拖拽合成：按住物品拖到同级上松手（点选保留） */
+/* 落点判定纯函数：rects[i] 为第 i 格的 {left,top,right,bottom}，命中返回 i，否则 -1 */
+function dropCellAt(rects, x, y) {
+  for (let i = 0; i < rects.length; i++) {
+    const r = rects[i];
+    if (r && x >= r.left && x < r.right && y >= r.top && y < r.bottom) return i;
+  }
+  return -1;
+}
+/* 拖拽合成：鼠标/触摸通用。pointer capture 保证拖出棋盘也能收到 move/up；
+ * 落点用几何判定（不依赖 elementFromPoint）；激活时不 render 重建棋盘，
+ * 拖拽期间暂停每秒 render，避免高亮被冲掉、触摸隐式捕获目标被销毁。 */
 (function dragInit() {
   const board = $("board");
-  if (!board.addEventListener || typeof document === "undefined" || !document.elementFromPoint) return;
+  if (!board.addEventListener) return;
   let drag = null;
+  const cellEls = () => board.querySelectorAll ? [...board.querySelectorAll(".cell")] : [];
+  const cellEl = i => cellEls().find(el => Number(el.dataset.cell) === i) || null;
+  const dropValid = to => to >= 0 && to !== drag.from &&
+    (Rules.canMerge(state, drag.from, to) ||
+     (!state.board[to] && !(state.bubbles || {})[to]));
+  board.addEventListener("dragstart", e => { if (e.preventDefault) e.preventDefault(); });
   board.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0) return;
     const t = e.target.closest ? e.target.closest("[data-cell]") : null;
-    if (!t) return;
+    if (!t || !state) return;
     const i = Number(t.dataset.cell);
     if (!state.board[i]) return;
-    drag = { from: i, x0: e.clientX, y0: e.clientY, active: false, ghost: null, over: -1 };
+    drag = { from: i, x0: e.clientX, y0: e.clientY, active: false,
+             ghost: null, over: -1, pointerId: e.pointerId, rects: null };
+    try { if (board.setPointerCapture) board.setPointerCapture(e.pointerId); } catch (_) {}
   });
   board.addEventListener("pointermove", e => {
     if (!drag) return;
+    if (drag.pointerId !== undefined && e.pointerId !== undefined &&
+        e.pointerId !== drag.pointerId) return;
     if (!drag.active) {
-      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 10) return;
-      drag.active = true;
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
       const p = Rules.parse(state.board[drag.from]);
+      if (!p) { drag = null; return; }
+      drag.active = true; dragActive = true;
+      drag.rects = cellEls().map(el => el.getBoundingClientRect
+        ? el.getBoundingClientRect() : null);
       drag.ghost = document.createElement("div");
       drag.ghost.id = "dragGhost";
       drag.ghost.innerHTML = itemHTML(p.c, p.l);
       document.body.appendChild(drag.ghost);
-      selected = drag.from; render();
+      selected = drag.from;
+      const src = cellEl(drag.from);
+      if (src) src.classList.add("sel");
+      cellEls().forEach(el => {
+        const j = Number(el.dataset.cell);
+        if (j !== drag.from && Rules.canMerge(state, drag.from, j))
+          el.classList.add("pairHint");
+      });
     }
     drag.ghost.style.left = e.clientX + "px";
     drag.ghost.style.top = e.clientY + "px";
-    const under = document.elementFromPoint(e.clientX, e.clientY);
-    const t = under && under.closest ? under.closest("[data-cell]") : null;
-    const over = t ? Number(t.dataset.cell) : -1;
+    const over = dropCellAt(drag.rects, e.clientX, e.clientY);
     if (over !== drag.over) {
       drag.over = over;
-      board.querySelectorAll(".cell.dropOk").forEach(el => el.classList.remove("dropOk"));
-      if (t && over !== drag.from &&
-          (Rules.canMerge(state, drag.from, over) || !state.board[over]))
-        t.classList.add("dropOk");
+      cellEls().forEach(el => el.classList.remove("dropOk"));
+      if (dropValid(over)) {
+        const t = cellEl(over);
+        if (t) t.classList.add("dropOk");
+      }
     }
     if (e.preventDefault) e.preventDefault();
   });
-  const endDrag = e => {
+  const endDrag = (e, cancelled) => {
     if (!drag) return;
     const d = drag; drag = null;
     if (!d.active) return;
+    dragActive = false;
     suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 80);
     if (d.ghost && d.ghost.remove) d.ghost.remove();
-    const under = document.elementFromPoint(e.clientX, e.clientY);
-    const t = under && under.closest ? under.closest("[data-cell]") : null;
-    const to = t ? Number(t.dataset.cell) : -1;
-    if (to >= 0 && to !== d.from) {
-      if (Rules.canMerge(state, d.from, to)) { doMerge(d.from, to); return; }
-      if (!state.board[to] && !(state.bubbles || {})[to]) {
-        const r = Rules.move(state, d.from, to);
-        if (r) { state = r.state; selected = to; save(); render(); return; }
+    if (!cancelled) {
+      const to = dropCellAt(d.rects, e.clientX, e.clientY);
+      if (to >= 0 && to !== d.from) {
+        if (Rules.canMerge(state, d.from, to)) { doMerge(d.from, to); return; }
+        if (!state.board[to] && !(state.bubbles || {})[to]) {
+          const r = Rules.move(state, d.from, to);
+          if (r) { state = r.state; selected = to; save(); render(); return; }
+        }
       }
     }
     render();
   };
-  board.addEventListener("pointerup", endDrag);
-  board.addEventListener("pointercancel", endDrag);
+  board.addEventListener("pointerup", e => endDrag(e, false));
+  board.addEventListener("pointercancel", e => endDrag(e, true));
 })();
 /* 暂存格点击：选中物品时存入，点已存物品放回棋盘 */
 $("stash").addEventListener("click", e => {
@@ -1508,6 +1577,7 @@ function offlineFlow(reward) {
   else if (isNewDay && state.delivers >= CONFIG.freeOrders)
     setTimeout(() => toast("📅 每日委托已刷新，含 1 单今日精选"), 400);
   setInterval(() => {
+    if (dragActive) return; /* 拖拽中不重建棋盘，保住 ghost/落点高亮 */
     let changed = false;
     const eb = Rules.expireBubbles(state, Date.now());
     if (eb) { state = eb.state; changed = true; toast("🫧 气泡过期变金币 🪙+" + eb.coins); }
@@ -1522,7 +1592,9 @@ function offlineFlow(reward) {
 /* 供回归测试调用 */
 window.__game = {
   get state() { return state; },
+  get dragActive() { return dragActive; },
   clickCell, clickGen, deliverFlow, doDeliver, energyModal, offlineFlow, afterAction, doMerge,
+  dropCellAt,
   setState(s) { state = s; selected = -1; render(); },
   Rules, CONFIG
 };
