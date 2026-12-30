@@ -24,6 +24,8 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .res small{display:block;font-size:9px;font-weight:700;color:#a97c3f;line-height:1}
 #stageBar{margin-top:9px;background:rgba(255,251,240,.95);border:2px solid #D9A45B;border-radius:16px;padding:6px 10px;box-shadow:0 3px 0 #c98d42}
 #companyLine{display:flex;justify-content:space-between;font-size:13px;font-weight:900;color:#7a4a16}
+#companyLine>span:first-child{white-space:nowrap}
+#companyLine .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
 #companyLine .sub{font-weight:700;color:#a97c3f;font-size:11px}
 #stamps{display:flex;gap:6px;margin-top:5px}
 .stamp{flex:1;text-align:center;font-size:12px;font-weight:900;padding:4px 0;border:2px dashed #d9b878;border-radius:10px;color:#b98d4e;background:#fff8e6;position:relative}
@@ -149,6 +151,9 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .genBtn .chargeBar{height:5px;background:rgba(255,255,255,.45);border-radius:99px;margin-top:4px;overflow:hidden}
 .genBtn .chargeFill{height:100%;background:#fff;border-radius:99px;transition:width .3s}
 .tag.rush{background:#f08a4b}
+.choiceHint{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:2px}
+.evBody{font-size:15px;line-height:1.6;text-align:left;background:#fff;border:2px solid #e8c07a;border-radius:14px;padding:12px 14px}
+.gainLine{font-size:16px;font-weight:900;color:#d95f1e;margin:8px 0}
 footer{text-align:center;font-size:11px;color:#a97c3f;margin-top:10px;font-weight:700}
 /* 手机一屏：棋盘撑满宽度当主角，其他区让高；提示条并入 selInfo */
 @media(max-height:850px){
@@ -268,11 +273,66 @@ const CONFIG = {
   stages: ["投递", "笔试", "初面", "复面", "终面"],
   stagePoints: [2, 2, 3, 3, 4],           // 每阶段需交单数，一家公司共14单
   companies: [
-    { name: "青芽初创", tier: "初创" }, { name: "橙子科技", tier: "初创" },
-    { name: "云杉网络", tier: "中厂" }, { name: "蓝鲸互娱", tier: "中厂" },
-    { name: "星野零售", tier: "中厂" }, { name: "白塔金融", tier: "大厂" },
-    { name: "极光智能", tier: "大厂" }, { name: "山海出行", tier: "大厂" },
-    { name: "月亮实验室", tier: "梦司" }, { name: "银河总部", tier: "梦司" }
+    { name: "青芽初创", tier: "初创", persona: "老板亲自面试，工位在阳台，梦想比空调大",
+      flavors: ["老板亲自盯", "阳台工位预警", "梦想管饱"],
+      stageLines: ["老板秒读了你的简历，还回了个👍", "笔试是老板昨晚现出的题",
+        "初面在阳台进行，风吹乱了你的刘海", "复面聊到一半，老板开始讲创业史",
+        "终面就是和老板吃一碗面"],
+      offerLine: "青芽的 Offer 没有章，只有老板手写的一句：来吧，一起把阳台坐满。" },
+    { name: "橙子科技", tier: "初创", persona: "全员橙色卫衣，会议室叫果园",
+      flavors: ["果园会议室", "橙色卫衣团", "下午茶管够"],
+      stageLines: ["HR 在简历上贴了个橙子贴纸", "笔试题里藏了一道水果谜语",
+        "初面面试官递来一瓣橙子", "复面要你用橙子讲一个产品故事",
+        "终面在果园会议室，满屋子橙香"],
+      offerLine: "橙子的 Offer 夹着一张下午茶券：入职第一周，奶茶我们包了。" },
+    { name: "云杉网络", tier: "中厂", persona: "流程像云一样飘，回复像杉一样稳",
+      flavors: ["流程走云端", "回复超稳", "文档写满云盘"],
+      stageLines: ["简历进了云杉的云端人才库", "笔试链接半夜发来，云端不打烊",
+        "初面是视频面，面试官背景是真森林", "复面三位面试官轮流提问，像三棵杉树",
+        "终面聊职业规划，聊到了十年后"],
+      offerLine: "云杉的 Offer 附带一棵小杉树盆栽：和公司一起长，慢慢来。" },
+    { name: "蓝鲸互娱", tier: "中厂", persona: "做游戏的公司，面试像打副本",
+      flavors: ["面试如副本", "工位有手办", "团建是开黑"],
+      stageLines: ["简历被策划组传阅了一圈", "笔试是设计一个小游戏关卡",
+        "初面面试官问你最近玩什么游戏", "复面现场组队打了一局配合测试",
+        "终面 Boss 是制作人，血条很厚"],
+      offerLine: "蓝鲸的 Offer 像一张限定卡：SSR 员工，入职即解锁。" },
+    { name: "星野零售", tier: "中厂", persona: "门店遍地开花，面试先逛店",
+      flavors: ["先逛店再聊", "店长亲自面", "会员日冲刺"],
+      stageLines: ["简历被店长圈出了零售相关经历", "笔试算了一道会员日大促的账",
+        "初面在门店进行，边走边聊", "复面让你现场接待一位顾客",
+        "终面聊你对星野的第一印象"],
+      offerLine: "星野的 Offer 带一张员工折扣卡：先把自己发展成忠实顾客。" },
+    { name: "白塔金融", tier: "大厂", persona: "西装革履，电梯里都在聊报表",
+      flavors: ["报表拉满", "着装有要求", "电梯聊行情"],
+      stageLines: ["简历通过了白塔的机筛和人筛", "笔试行测题量大到怀疑人生",
+        "初面面试官的西装没有一丝褶皱", "复面被追问了每个数字的出处",
+        "终面合伙人只问了三个问题，个个致命"],
+      offerLine: "白塔的 Offer 印在烫金信纸上，数字不大，名头很响。" },
+    { name: "极光智能", tier: "大厂", persona: "AI 浓度超标，面试官一半是算法",
+      flavors: ["算法先筛", "算力管够", "提示词面试"],
+      stageLines: ["你的简历被极光的 AI 打了高分", "笔试可以带 AI，但要标注哪句是它写的",
+        "初面面试官让你现场调一段提示词", "复面讨论 AI 会不会取代这个岗位",
+        "终面聊了聊你和 AI 谁更卷"],
+      offerLine: "极光的 Offer 是 AI 生成、人类签字的：欢迎加入未来。" },
+    { name: "山海出行", tier: "大厂", persona: "业务跑遍山海，面试官刚下高铁",
+      flavors: ["面试官在路上", "出差是常态", "地图贴满墙"],
+      stageLines: ["简历被转给了三个城市的团队", "笔试画了一条跨城出行路线",
+        "初面面试官在高铁上和你视频", "复面聊你去过最远的地方",
+        "终面定在了山海的城市展厅"],
+      offerLine: "山海的 Offer 附一张全国地图：你的工位，在路上。" },
+    { name: "月亮实验室", tier: "梦司", persona: "只招夜猫子，灵感在凌晨三点",
+      flavors: ["夜猫子专场", "灵感凌晨来", "实验室白大褂"],
+      stageLines: ["简历被月亮实验室的夜班 HR 捞起", "笔试在午夜开放，限时两小时",
+        "初面约在晚上九点，越聊越精神", "复面展示你最得意的一个作品",
+        "终面和创始人聊了聊月亮"],
+      offerLine: "月亮的 Offer 在深夜送达：我们等你很久了，夜猫子。" },
+    { name: "银河总部", tier: "梦司", persona: "传说中的总部，工牌能刷开星辰大海",
+      flavors: ["传说总部", "星辰大海", "工牌发光"],
+      stageLines: ["简历穿越层层筛选，抵达银河", "笔试是银河历年真题合集",
+        "初面面试官来自三个不同部门", "复面全英文，星辰大海也要过语言关",
+        "终面在银河总部顶层，窗外是整座城市"],
+      offerLine: "银河的 Offer 只有一句话：星辰大海，给你留了个座。" }
   ],
   chains: {
     A: { name: "求职材料", genName: "材料箱", genIco: "🗃️", genImg: "data:image/webp;base64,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", color: "#f08a4b", twoRate: 0.15, pity: 8,
@@ -324,6 +384,279 @@ const CONFIG = {
     ["作品集加PPT", "用人经理", [["A",6,1],["B",4,1]]], ["题库加口语", "面试官", [["A",8,1],["B",2,1]]],
     ["终稿加数据分析", "业务负责人", [["A",5,1],["B",5,1]]], ["看板加项目管理", "业务负责人", [["A",7,1],["B",6,1]]],
     ["意向书加认证", "HR小姐姐", [["A",9,1],["B",7,1]]], ["满血去终面", "自己", [["C",7,1],["A",6,1]]]
+  ],
+  /* 随机事件库：交单时每3-4单触发一次，二选一，选完立刻见后果。
+     fx: coins/energy/chest/material(进材料箱)/boost(下一单金币倍率)/
+         charge(生成器充能回满)/stage(盖章进度+1)/refresh(刷新随机单) */
+  events: [
+    { id: "late", ico: "⏰", title: "面试官迟到半小时",
+      body: "你在会议室坐了半小时，水都喝了三杯。前台小声说：面试官还在上一个会。",
+      choices: [
+        { label: "稳住，继续等", hint: "口碑拉满，下一单翻倍", fx: { boost: 2 },
+          result: "面试官进来先道歉，聊得格外顺。耐心这东西，真能换钱。" },
+        { label: "下楼买杯咖啡", hint: "花10金币，体力+14", fx: { coins: -10, energy: 14 },
+          result: "咖啡下肚，人精神了。回来正好轮到你。" }] },
+    { id: "salary", ico: "💰", title: "HR 问期望薪资",
+      body: "「你期望的薪资是多少？」空气突然安静，你的脑子里闪过房租和奶茶钱。",
+      choices: [
+        { label: "报个高的，赌一把", hint: "一半概率大赚，一半被压价",
+          gamble: { p: 0.5, win: { coins: 90 }, winText: "HR 点头记下：有底气。预算刚好够！",
+                    lose: { coins: -25 }, loseText: "HR 笑笑：我们再看看。你连夜改了报价。" } },
+        { label: "报个稳的", hint: "稳稳 +40 金币", fx: { coins: 40 },
+          result: "HR 很满意：实在人。流程继续往前推。" }] },
+    { id: "referral", ico: "🤝", title: "朋友说能内推",
+      body: "老同学在目标公司上班：「我帮你内推，简历直达用人经理。」",
+      choices: [
+        { label: "请他喝奶茶，安排上", hint: "花20金币，下一单×1.5", fx: { coins: -20, boost: 1.5 },
+          result: "内推码到手，简历跳过了机筛。奶茶钱花得值。" },
+        { label: "先自己投着看看", hint: "得一份资料夹", fx: { material: "A3" },
+          result: "你把材料又整理了一遍，底气足了点。" }] },
+    { id: "group", ico: "👥", title: "群面现场",
+      body: "无领导小组讨论，题目刚念完，旁边大哥已经抢了三句话。",
+      choices: [
+        { label: "找准时机发言", hint: "一半概率得宝箱，一半累掉体力",
+          gamble: { p: 0.5, win: { chest: 1 }, winText: "你一句话把跑偏的讨论拉了回来，面试官抬头看了你一眼。",
+                    lose: { energy: -8 }, loseText: "话说到一半被打断，你默默把观点写进了总结里。" } },
+        { label: "默默记笔记", hint: "得一份资料夹", fx: { material: "A3" },
+          result: "最后总结环节，你的笔记成了全组的外挂。" }] },
+    { id: "exam", ico: "📝", title: "笔试最后一题不会",
+      body: "压轴题看着眼熟，就是想不起来。离交卷还有五分钟。",
+      choices: [
+        { label: "蒙一个，拼了", hint: "一半概率 +70 金币，一半白费体力",
+          gamble: { p: 0.5, win: { coins: 70 }, winText: "蒙对了！这题后来成了你的面试谈资。",
+                    lose: { energy: -5 }, loseText: "蒙错了，但过程分还是拿了一点。" } },
+        { label: "跳过，保住心态", hint: "体力 +8", fx: { energy: 8 },
+          result: "你把会的都写满了，心态稳如老狗。" }] },
+    { id: "print", ico: "🖨️", title: "打印店排长队",
+      body: "面试前一小时，打印店门口排了十个人，全是来打简历的同行。",
+      choices: [
+        { label: "加急插队", hint: "花25金币，下一单×1.5", fx: { coins: -25, boost: 1.5 },
+          result: "老板看你急，先给你打了。简历还热乎着。" },
+        { label: "排队时背自我介绍", hint: "得一本笔记本", fx: { material: "A2" },
+          result: "排队二十分钟，自我介绍背得滚瓜烂熟。" }] },
+    { id: "headhunter", ico: "🌙", title: "猎头半夜发消息",
+      body: "凌晨一点，猎头：「有个机会特别适合你，方便聊聊吗？」",
+      choices: [
+        { label: "爬起来回复", hint: "一半概率得宝箱，一半白熬夜",
+          gamble: { p: 0.5, win: { chest: 1 }, winText: "还真是个好机会，岗位和你严丝合缝。",
+                    lose: { energy: -10 }, loseText: "聊了半天，岗位在另一个城市。睡吧。" } },
+        { label: "明天再说，先睡觉", hint: "体力 +12", fx: { energy: 12 },
+          result: "一觉睡到自然醒，猎头的消息还在，跑不了。" }] },
+    { id: "resumePraise", ico: "✨", title: "简历被夸排版好",
+      body: "HR 说你的简历是这周看过最清爽的，还问你用的什么模板。",
+      choices: [
+        { label: "把模板分享出去", hint: "+50 金币", fx: { coins: 50 },
+          result: "模板在求职群里传开了，你成了群里的排版大神。" },
+        { label: "深藏功与名", hint: "下一单×1.5", fx: { boost: 1.5 },
+          result: "你笑了笑没说话，下一轮面试气场拉满。" }] },
+    { id: "mockFail", ico: "🎭", title: "模拟面试翻车",
+      body: "和朋友模拟面试，你把公司名说错了三次，朋友笑到拍桌。",
+      choices: [
+        { label: "认真复盘一遍", hint: "得一份Excel表格", fx: { material: "B3" },
+          result: "你把翻车点列成表，逐个改掉。真面试时稳多了。" },
+        { label: "摆烂刷会儿手机", hint: "体力 +15", fx: { energy: 15 },
+          result: "刷了半小时搞笑视频，心态回来了。" }] },
+    { id: "bike", ico: "🚲", title: "共享单车没电了",
+      body: "去面试的路上，单车在离公司一公里的地方罢工了。",
+      choices: [
+        { label: "跑过去，就当热身", hint: "体力-10，盖章进度+1", fx: { energy: -10, stage: 1 },
+          result: "你气喘吁吁赶到，面试官说：这精神头不错。" },
+        { label: "打车，保住状态", hint: "花35金币，体力+10", fx: { coins: -35, energy: 10 },
+          result: "提前十分钟到，坐在大堂调整呼吸，稳。" }] },
+    { id: "readNoReply", ico: "📱", title: "HR 已读不回",
+      body: "消息发出去三天了，已读，就是不回。你每天打开对话框八遍。",
+      choices: [
+        { label: "礼貌追问一句", hint: "一半概率推进进度，一半没回音",
+          gamble: { p: 0.5, win: { stage: 1 }, winText: "HR 回了：不好意思漏看了，约个时间聊聊！",
+                    lose: { energy: -5 }, loseText: "还是已读。你决定不再等这一家了。" } },
+        { label: "海投下一家", hint: "刷新订单，+20 金币", fx: { refresh: 1, coins: 20 },
+          result: "新订单新气象，纠结的时间拿来赚钱。" }] },
+    { id: "lottery", ico: "🎁", title: "宣讲会抽奖",
+      body: "企业宣讲会最后环节：扫码抽奖，一等奖是最新款耳机。",
+      choices: [
+        { label: "扫码，万一呢", hint: "一半概率得宝箱，一半安慰奖",
+          gamble: { p: 0.5, win: { chest: 1 }, winText: "中了！全场目光聚焦，你抱着奖品笑出声。",
+                    lose: { coins: 5 }, loseText: "阳光普照奖：一支印着 logo 的笔。" } },
+        { label: "认真听业务介绍", hint: "得一份英语口语", fx: { material: "B2" },
+          result: "你记了满满一页业务笔记，面试时用上了。" }] },
+    { id: "roommate", ico: "🍻", title: "室友上岸请客",
+      body: "室友拿到 Offer，请全宿舍吃火锅，顺便分享面试经验。",
+      choices: [
+        { label: "去蹭饭听经验", hint: "体力 +18", fx: { energy: 18 },
+          result: "火锅配经验分享，这一顿吃得信息量爆炸。" },
+        { label: "回去改简历", hint: "下一单×1.5", fx: { boost: 1.5 },
+          result: "你把室友的经验全用上了，简历脱胎换骨。" }] },
+    { id: "bluescreen", ico: "💻", title: "电脑蓝屏没保存",
+      body: "简历改到第十二版，电脑蓝屏了。你的心跳停了一拍。",
+      choices: [
+        { label: "想起来有云备份", hint: "+30 金币", fx: { coins: 30 },
+          result: "云端自动保存救了你。从此你逢人就安利云备份。" },
+        { label: "含泪重写一版", hint: "体力-8，得简历终稿", fx: { energy: -8, material: "A5" },
+          result: "重写的版本居然比之前更好，塞翁失马。" }] },
+    { id: "alumni", ico: "🎓", title: "面试官是校友",
+      body: "聊到一半发现面试官是你学长，同一个学院，同一个食堂窗口。",
+      choices: [
+        { label: "套套近乎", hint: "一半概率下一单翻倍，一半请咖啡",
+          gamble: { p: 0.5, win: { boost: 2 }, winText: "学长越聊越投机，直接帮你推进到下一轮。",
+                    lose: { coins: -15 }, loseText: "学长很专业，聊完你请了杯咖啡，流程照常。" } },
+        { label: "专业作答，不攀关系", hint: "+45 金币", fx: { coins: 45 },
+          result: "学长心里给你加了分：这人不卑不亢。" }] },
+    { id: "pressure", ico: "🔥", title: "终面压力面",
+      body: "面试官连珠炮式追问，每个回答都被挑刺。空气里都是火药味。",
+      choices: [
+        { label: "硬刚回去，有理有据", hint: "一半概率得宝箱，一半累瘫",
+          gamble: { p: 0.5, win: { chest: 1 }, winText: "你顶住了，面试官最后笑了：就喜欢这种的。",
+                    lose: { energy: -12 }, loseText: "走出会议室你腿都软了，但没怂。" } },
+        { label: "稳住，慢慢拆解", hint: "+40 金币，体力+5", fx: { coins: 40, energy: 5 },
+          result: "你把每个问题拆开答，节奏始终在自己手里。" }] },
+    { id: "gig", ico: "🧾", title: "兼职邀约找上门",
+      body: "学长的工作室缺人帮忙做一周项目，报酬不错，但会占用求职时间。",
+      choices: [
+        { label: "接，赚钱要紧", hint: "+90 金币，体力-15", fx: { coins: 90, energy: -15 },
+          result: "一周项目做完，钱包鼓了，黑眼圈也深了。" },
+        { label: "专心求职", hint: "下一单×1.5", fx: { boost: 1.5 },
+          result: "你婉拒了，把全部精力压在面试上。" }] },
+    { id: "jobfair", ico: "🏟️", title: "招聘会人挤人",
+      body: "双选会现场人山人海，热门展位排队排到走廊尽头。",
+      choices: [
+        { label: "挤到前排递简历", hint: "体力-8，得简历初稿", fx: { energy: -8, material: "A4" },
+          result: "你成功把简历递到 HR 手里，还聊了两分钟。" },
+        { label: "扫码回家线上投", hint: "体力+10，+15 金币", fx: { energy: 10, coins: 15 },
+          result: "回家吹着空调投了十家，效率拉满。" }] },
+    { id: "spamMail", ico: "📧", title: "面试通知进了垃圾箱",
+      body: "你突然想起好久没看垃圾邮件，点开一看——有一封面试通知躺了两天！",
+      choices: [
+        { label: "立刻回复确认", hint: "下一单翻倍", fx: { boost: 2 },
+          result: "HR 说没关系，重新约了时间。虚惊一场。" },
+        { label: "设个每日查邮箱提醒", hint: "充能回满，+20 金币", fx: { charge: 1, coins: 20 },
+          result: "从此邮箱、短信、垃圾箱，三件套每天查。" }] },
+    { id: "certExpire", ico: "📜", title: "证书快过期了",
+      body: "你发现技能证书下个月到期，续证要交一笔考试费。",
+      choices: [
+        { label: "续上，别断档", hint: "花40金币，得项目管理", fx: { coins: -40, material: "B6" },
+          result: "新证书到手，简历上又多一行硬货。" },
+        { label: "先放着，够用就行", hint: "+30 金币", fx: { coins: 30 },
+          result: "省下的钱够吃三顿好的，证书的事以后再说。" }] },
+    { id: "coffeeDeal", ico: "☕", title: "咖啡第二杯半价",
+      body: "楼下咖啡店搞活动，第二杯半价，你和拼单的陌生人对视了一眼。",
+      choices: [
+        { label: "拼单，交个朋友", hint: "花12金币，体力+16", fx: { coins: -12, energy: 16 },
+          result: "拼单的也是求职者，你俩互加了好友，共享情报。" },
+        { label: "白开水就挺好", hint: "+20 金币", fx: { coins: 20 },
+          result: "省钱小能手，钱包和胃都表示满意。" }] },
+    { id: "nightOwl", ico: "🦉", title: "深夜改简历来灵感",
+      body: "凌晨两点，你突然想通简历该怎么改了，灵感像泉水一样涌。",
+      choices: [
+        { label: "熬夜改完它", hint: "体力-12，下一单翻倍", fx: { energy: -12, boost: 2 },
+          result: "新版简历脱胎换骨，你顶着黑眼圈笑了。" },
+        { label: "记下来，明天再改", hint: "体力 +20", fx: { energy: 20 },
+          result: "睡了个好觉，第二天改得又快又好。" }] },
+    { id: "pie", ico: "🥧", title: "老板开始画饼",
+      body: "「我们明年上市，你就是元老。」老板的饼画得又大又圆。",
+      choices: [
+        { label: "先吃饼，气氛拉满", hint: "下一单×1.5", fx: { boost: 1.5 },
+          result: "你配合着点头，面试氛围一片祥和。" },
+        { label: "问问五险一金", hint: "+55 金币", fx: { coins: 55 },
+          result: "老板愣了一下，认真答了。实在人对实在人。" }] },
+    { id: "peerReview", ico: "👀", title: "同学互改简历",
+      body: "求职搭子提议互改简历，说旁观者清，你的简历她能挑出十个毛病。",
+      choices: [
+        { label: "互改，互相伤害", hint: "体力-5，得简历终稿", fx: { energy: -5, material: "A5" },
+          result: "她挑的毛病全中肯，改完的简历像换了个人。" },
+        { label: "独自美丽", hint: "+35 金币", fx: { coins: 35 },
+          result: "你自己又过了一遍，顺手接了个小活。" }] }
+  ],
+  /* 面试关卡题库：进入初面/复面时触发三选一，答对有奖，答错只少奖励不惩罚 */
+  quizzes: [
+    { id: "q1", q: "面试官：「先做个自我介绍吧。」哪句开头最稳？",
+      opts: ["我叫小明，毕业于……我最大的优势是……", "我的人生经历比较曲折，要从小学说起",
+             "简历上都写了，您看着问吧"], a: 0,
+      right: "面试官点头：条理清楚。", wrong: "面试官看了眼表，礼貌微笑。",
+      reward: { coins: 50 } },
+    { id: "q2", q: "「你的缺点是什么？」怎么答？",
+      opts: ["我太追求完美了（老掉牙）", "我有时太投入细节，正在用清单管理优先级",
+             "我没有缺点"], a: 1,
+      right: "真实又有改进动作，面试官记了一笔。", wrong: "面试官在心里翻了个白眼。",
+      reward: { coins: 50 } },
+    { id: "q3", q: "「为什么选择我们公司？」",
+      opts: ["因为你们在招人", "贵司的业务方向和我的规划很契合，尤其是……",
+             "离我家近，通勤十分钟"], a: 1,
+      right: "做过功课的人，面试官最喜欢。", wrong: "面试官：哦，这样啊。",
+      reward: { energy: 15 } },
+    { id: "q4", q: "「能接受加班吗？」",
+      opts: ["能！我住公司都行", "项目关键期可以配合，平时我更看重效率",
+             "加班有加班费吗？先说清楚"], a: 1,
+      right: "不卑不亢，面试官反而放心了。", wrong: "面试官的笑容僵了一瞬。",
+      reward: { coins: 60 } },
+    { id: "q5", q: "「你没什么经验，怎么胜任？」",
+      opts: ["我学习能力强，上手很快（空话）",
+             "我做过相关项目，拆解一下我是怎么做的……", "给我机会我一定行，求求了"], a: 1,
+      right: "用项目说话，比表决心管用一百倍。", wrong: "面试官：嗯，勇气可嘉。",
+      reward: { chest: 1 } },
+    { id: "q6", q: "群面里有人一直抢话，你怎么办？",
+      opts: ["比他声音更大", "等他说完，用一句话总结并推进讨论", "低头玩手机，等结束"], a: 1,
+      right: "全组都看向你，面试官也抬起了头。", wrong: "讨论彻底跑偏，你成了背景板。",
+      reward: { coins: 60 } },
+    { id: "q7", q: "面试尾声：「你有什么想问我们的吗？」",
+      opts: ["没有了，都挺好", "这个岗位入职三个月，您最希望我达成什么？",
+             "食堂好吃吗？双休吗？年假几天？"], a: 1,
+      right: "这个问题问到了面试官心坎里。", wrong: "面试官合上本子：好的，等通知吧。",
+      reward: { energy: 15 } },
+    { id: "q8", q: "「这段空窗期你在做什么？」",
+      opts: ["在家躺着，什么都没干", "系统学了技能并做了项目，这是成果", "这不方便说"], a: 1,
+      right: "空窗期有产出，反而成了加分项。", wrong: "面试官在简历上画了个问号。",
+      reward: { coins: 50 } },
+    { id: "q9", q: "笔试有一道题完全不会，怎么办？",
+      opts: ["空着，诚实最重要", "写下思路和能想到的部分，争取过程分", "抄旁边人的"], a: 1,
+      right: "阅卷人给了过程分，思路比答案更值钱。", wrong: "白卷区域，零分警告。",
+      reward: { material: "A3" } },
+    { id: "q10", q: "面试迟到五分钟，进门第一句话？",
+      opts: ["路上太堵了，不怪我", "非常抱歉迟到了，我们直接开始吧", "假装没迟到，若无其事"], a: 1,
+      right: "道歉干脆不找借口，面试官摆摆手：没事。", wrong: "面试官看了眼手表，没说话。",
+      reward: { coins: 40 } },
+    { id: "q11", q: "「简历上这个项目，是你一个人做的吗？」",
+      opts: ["全是我做的（其实是团队的）", "我负责核心部分，队友负责……我讲讲我的部分",
+             "这个……说来话长"], a: 1,
+      right: "诚实拆分贡献，面试官反而更信你了。", wrong: "面试官开始连环追问细节，你汗流浃背。",
+      reward: { chest: 1 } },
+    { id: "q12", q: "收到两个 Offer，怎么选？",
+      opts: ["哪个工资高选哪个，不用想", "列个表：成长、团队、通勤、薪资，综合打分",
+             "抛硬币，命运决定"], a: 1,
+      right: "理性决策，两个 HR 都对你印象深刻。", wrong: "硬币立起来了，你更纠结了。",
+      reward: { coins: 70 } },
+    { id: "q13", q: "「实习转正机会大吗」你想问，什么时候问合适？",
+      opts: ["第一面就问，越早越好", "终面或谈 Offer 阶段，顺带确认转正标准",
+             "永远别问，问了显得功利"], a: 1,
+      right: "时机刚好，HR 把转正路径讲得明明白白。", wrong: "问得太早，面试官岔开了话题。",
+      reward: { energy: 15 } },
+    { id: "q14", q: "收到拒信，你会？",
+      opts: ["回邮件质问为什么", "礼貌致谢，问能否请教不足之处", "拉黑这家公司所有人"], a: 1,
+      right: "HR 回了长长一封反馈，比拒信值钱多了。", wrong: "邮件石沉大海，心情更差了。",
+      reward: { material: "A4" } },
+    { id: "q15", q: "「用三个词形容你自己。」",
+      opts: ["帅气、迷人、幽默", "靠谱、好学、能扛事，并各举一个例子", "嗯……这个……让我想想"], a: 1,
+      right: "每个词都有证据，面试官频频点头。", wrong: "面试官：好的，下一个问题。",
+      reward: { coins: 50 } },
+    { id: "q16", q: "终面老板问：「你还有什么顾虑吗？」",
+      opts: ["没有顾虑，我随时入职", "想确认下团队目前最大的挑战是什么",
+             "顾虑就是工资能不能再涨点"], a: 1,
+      right: "老板认真聊起了业务，你已经像自己人了。", wrong: "老板笑了笑，没接话。",
+      reward: { chest: 1 } }
+  ],
+  /* Offer 分支 buff：拿到 Offer 后二选一，影响下一家公司的打法 */
+  buffs: [
+    { id: "grind", ico: "🔥", name: "大厂卷王", desc: "交单金币 +35%，但体力回复变慢（90秒/点）",
+      coinsMult: 1.35, regenMult: 1.5 },
+    { id: "stable", ico: "🏛️", name: "国企稳稳", desc: "体力上限 80、回复更快，金币 -10%",
+      coinsMult: 0.9, energyCapBonus: 20, regenMult: 0.8 },
+    { id: "referral", ico: "🤝", name: "内推直达", desc: "生成器出 2 级概率 +12%，金币 -10%",
+      coinsMult: 0.9, twoRateBonus: 0.12 },
+    { id: "koi", ico: "🐟", name: "锦鲤附体", desc: "合成暴击率 20%、气泡率 22%，金币 -10%",
+      coinsMult: 0.9, critBonus: 0.12, bubbleBonus: 0.12 },
+    { id: "coffee", ico: "☕", name: "咖啡自由", desc: "补给兑换体力 +50%，盖章多回 10 体力",
+      supplyMult: 1.5, stageEnergyBonus: 10 },
+    { id: "fish", ico: "🎣", name: "摸鱼大师", desc: "生成器充能快一倍，急单更常来",
+      chargeRegenMult: 0.5, rushBonus: 0.15 }
   ]
 };
 
@@ -334,6 +667,34 @@ const Rules = {
   maxLv(c) { return CONFIG.chains[c].items.length - 1; },
   value(c, l) { return Math.pow(2, l - 1); },
   company(s) { return CONFIG.companies[Math.min(s.companyIdx, CONFIG.companies.length - 1)]; },
+  /* Offer 分支 buff：拿到 Offer 二选一，影响下一家公司打法 */
+  buffDef(s) { return s.buff ? CONFIG.buffs.find(b => b.id === s.buff.id) || null : null; },
+  buffVal(s, key, dflt) { const b = Rules.buffDef(s);
+    return b && b[key] !== undefined ? b[key] : dflt; },
+  energyCap(s) { return CONFIG.energyCap + Rules.buffVal(s, "energyCapBonus", 0); },
+  regenMs(s) { return Math.round(CONFIG.regenMs * Rules.buffVal(s, "regenMult", 1)); },
+  buffChoices(s, rng) {
+    const pool = CONFIG.buffs.map(b => b.id);
+    const a = pool.splice(Math.floor(rng() * pool.length), 1)[0];
+    const b = pool.splice(Math.floor(rng() * pool.length), 1)[0];
+    return [a, b];
+  },
+  chooseBuff(s, id) {
+    const def = CONFIG.buffs.find(b => b.id === id);
+    if (!def) return null;
+    const next = Rules.normalize(Rules.clone(s));
+    next.buff = { id, sinceCompany: next.companyIdx };
+    next.buffHistory.push(id);
+    return { state: next, def };
+  },
+  /* 从库里抽一条没见过的（见完一轮重置），seen 记在 state 上 */
+  pickFresh(list, seen, rng) {
+    let pool = list.filter(x => seen.indexOf(x.id) < 0);
+    if (!pool.length) { seen.length = 0; pool = list; }
+    const item = pool[Math.floor(rng() * pool.length)];
+    seen.push(item.id);
+    return item;
+  },
   genUnlocked(s, c) {
     if (c === "A") return true;
     if (c === "B") return s.delivers >= 6;
@@ -352,6 +713,9 @@ const Rules = {
       supplyDate: "", supplyEnergyToday: 0, doubleDate: "", doubleUsed: 0,
       muted: false, workshopLv: 0, startedAt: now, totalCoinsEarned: 0, adsWatched: 0,
       bubbles: {}, stash: [], chests: 0,
+      buff: null, buffHistory: [], coinBoost: 1,
+      nextEventAt: 6, eventSeen: [], quizSeen: [],
+      eventsDone: 0, quizDone: 0, quizRight: 0,
       genCharge: { A: CONFIG.genChargeMax.A, B: CONFIG.genChargeMax.B, C: CONFIG.genChargeMax.C },
       genChargeAt: now, comboDate: "", comboCoinsToday: 0
     };
@@ -371,6 +735,13 @@ const Rules = {
     if (!s.genCharge) s.genCharge = { A: CONFIG.genChargeMax.A, B: CONFIG.genChargeMax.B, C: CONFIG.genChargeMax.C };
     if (s.genChargeAt === undefined) s.genChargeAt = Date.now();
     if (s.comboDate === undefined) { s.comboDate = ""; s.comboCoinsToday = 0; }
+    if (s.buff === undefined) s.buff = null;
+    if (!s.buffHistory) s.buffHistory = [];
+    if (!s.coinBoost) s.coinBoost = 1;
+    if (s.nextEventAt === undefined) s.nextEventAt = (s.delivers || 0) + 3;
+    if (!s.eventSeen) s.eventSeen = [];
+    if (!s.quizSeen) s.quizSeen = [];
+    if (s.eventsDone === undefined) { s.eventsDone = 0; s.quizDone = 0; s.quizRight = 0; }
     return s;
   },
   dateKey(now) {
@@ -383,7 +754,8 @@ const Rules = {
   countOnBoard(s, c, l) { return s.board.filter(x => x === Rules.key(c, l)).length; },
   orderCoins(s, needs, kind) {
     const v = needs.reduce((a, n) => a + Rules.value(n[0], n[1]) * n[2], 0);
-    let coins = Math.round((5 + v * 1.6) * (1 + s.companyIdx * 0.25));
+    let coins = Math.round((5 + v * 1.6) * (1 + s.companyIdx * 0.25) *
+      Rules.buffVal(s, "coinsMult", 1));
     if (kind === "limited") coins = Math.round(coins * 2.5); // 今日精选单不可翻倍，本身奖励拉高
     if (kind === "daily") coins = Math.round(coins * 1.3);
     if (kind === "rush") coins = Math.round(coins * CONFIG.rushMult);
@@ -412,12 +784,17 @@ const Rules = {
     if (slot < 0) return false;
     const tpl = Rules.pickTemplate(s, rng, 0, true);
     if (!tpl) return false;
-    s.orders[slot] = Rules.makeOrder(s, tpl, "random");
+    s.orders[slot] = Rules.makeOrder(s, tpl, "random", rng);
     return true;
   },
-  makeOrder(s, tpl, kind) {
-    return { title: tpl[0], from: tpl[1], needs: tpl[2], kind: kind || "random",
+  makeOrder(s, tpl, kind, rng) {
+    const o = { title: tpl[0], from: tpl[1], needs: tpl[2], kind: kind || "random",
              coins: Rules.orderCoins(s, tpl[2], kind) };
+    /* 公司梗：半数随机单带一句这家公司的味道 */
+    const comp = Rules.company(s);
+    if (rng && comp.flavors && kind !== "fixed" && rng() < 0.5)
+      o.flavor = comp.flavors[Math.floor(rng() * comp.flavors.length)];
+    return o;
   },
   /* 模板按进度分桶：低桶=当前可推进（需求≤已合成最高级+1），
      高桶随公司轮次/阶段抬上限；一律先过 canComplete 过滤 */
@@ -447,12 +824,12 @@ const Rules = {
       if (Rules.canComplete(s, q.needs)) return q;   // 队列里的旧单不可完成就丢弃
     }
     const tpl = Rules.pickTemplate(s, rng, 0) || CONFIG.templates[0];
-    if (s.delivers >= 5 && now && rng() < CONFIG.rushRate) {
-      const o = Rules.makeOrder(s, tpl, "rush");
+    if (s.delivers >= 5 && now && rng() < CONFIG.rushRate + Rules.buffVal(s, "rushBonus", 0)) {
+      const o = Rules.makeOrder(s, tpl, "rush", rng);
       o.expiresAt = now + CONFIG.rushMs;   // 急单：限时加奖，过期自动换普通单不惩罚
       return o;
     }
-    return Rules.makeOrder(s, tpl, "random");
+    return Rules.makeOrder(s, tpl, "random", rng);
   },
   /* 急单过期：换成普通随机单，不扣任何东西 */
   expireRush(s, rng, now) {
@@ -461,7 +838,7 @@ const Rules = {
     next.orders.forEach((o, i) => {
       if (o && o.kind === "rush" && o.expiresAt && now > o.expiresAt) {
         const tpl = Rules.pickTemplate(next, rng, 0) || CONFIG.templates[0];
-        next.orders[i] = Rules.makeOrder(next, tpl, "random");
+        next.orders[i] = Rules.makeOrder(next, tpl, "random", rng);
         changed = true;
       }
     });
@@ -474,19 +851,20 @@ const Rules = {
     s.dailyDate = todayStr;
     const mk = (boost, kind) => {
       const tpl = Rules.pickTemplate(s, rng, boost) || CONFIG.templates[0];
-      return Rules.makeOrder(s, tpl, kind);
+      return Rules.makeOrder(s, tpl, kind, rng);
     };
     s.dailyQueue = [mk(0, "daily"), mk(0, "daily"), mk(1, "limited")];
     /* 今日精选：次日自动替换新的一单，没做完不罚、无绝版话术 */
     return true;
   },
   applyRegen(s, now) {
-    if (s.energy >= CONFIG.energyCap) { s.lastRegenAt = now; return 0; }
-    const gain = Math.floor((now - s.lastRegenAt) / CONFIG.regenMs);
+    const cap = Rules.energyCap(s), ms = Rules.regenMs(s);
+    if (s.energy >= cap) { s.lastRegenAt = now; return 0; }
+    const gain = Math.floor((now - s.lastRegenAt) / ms);
     if (gain <= 0) return 0;
     const before = s.energy;
-    s.energy = Math.min(CONFIG.energyCap, s.energy + gain);
-    s.lastRegenAt = s.energy >= CONFIG.energyCap ? now : s.lastRegenAt + gain * CONFIG.regenMs;
+    s.energy = Math.min(cap, s.energy + gain);
+    s.lastRegenAt = s.energy >= cap ? now : s.lastRegenAt + gain * ms;
     return s.energy - before;
   },
   isTutorial(s) { return s.delivers === 0; },
@@ -511,14 +889,16 @@ const Rules = {
     const max = CONFIG.genChargeMax[c];
     if (!now) return max;
     const stored = (s.genCharge && s.genCharge[c] !== undefined) ? s.genCharge[c] : max;
-    const regen = Math.floor((now - (s.genChargeAt || now)) / CONFIG.genChargeRegenMs[c]);
+    const regen = Math.floor((now - (s.genChargeAt || now)) /
+      (CONFIG.genChargeRegenMs[c] * Rules.buffVal(s, "chargeRegenMult", 1)));
     return Math.min(max, stored + Math.max(0, regen));
   },
   canGenerate(s, c, now) {
     if (!Rules.genUnlocked(s, c)) return { ok: false, why: "locked" };
     if (now && Rules.genChargeNow(s, c, now) < 1)
       return { ok: false, why: "cooldown",
-        waitSec: Math.max(1, Math.ceil(CONFIG.genChargeRegenMs[c] / 1000)) };
+        waitSec: Math.max(1, Math.ceil(CONFIG.genChargeRegenMs[c] *
+          Rules.buffVal(s, "chargeRegenMult", 1) / 1000)) };
     if (Rules.isTutorial(s) && (Rules.findPair(s) || Rules.canDeliver(s, 0)))
       return { ok: false, why: "tutorial" };
     if (Rules.emptyCells(s).length < 2) return { ok: false, why: "full" };
@@ -543,7 +923,7 @@ const Rules = {
     const ch = CONFIG.chains[c];
     let lv = 1;
     if (next.pity[c] >= ch.pity) lv = 2;
-    else if (rng() < ch.twoRate) lv = 2;
+    else if (rng() < ch.twoRate + Rules.buffVal(next, "twoRateBonus", 0)) lv = 2;
     next.pity[c] = lv === 2 ? 0 : next.pity[c] + 1;
     const empties = Rules.emptyCells(next);
     const cell = empties[Math.floor(rng() * empties.length)];
@@ -565,7 +945,7 @@ const Rules = {
     const p = Rules.parse(next.board[j]);
     let nl = p.l + 1, crit = false;
     if (rng && next.delivers >= CONFIG.critMinDelivers &&
-        nl < Rules.maxLv(p.c) && rng() < CONFIG.critRate) { nl += 1; crit = true; }
+        nl < Rules.maxLv(p.c) && rng() < CONFIG.critRate + Rules.buffVal(next, "critBonus", 0)) { nl += 1; crit = true; }
     next.board[j] = Rules.key(p.c, nl);
     next.board[i] = null;
     next.merges++;
@@ -575,7 +955,7 @@ const Rules = {
     /* 气泡：同款物品封在气泡里占一格，花金币戳破拿走，等过期变金币 */
     let bubbleCell = -1;
     if (rng && now && next.delivers >= CONFIG.critMinDelivers && nl >= 3 &&
-        rng() < CONFIG.bubbleRate) {
+        rng() < CONFIG.bubbleRate + Rules.buffVal(next, "bubbleBonus", 0)) {
       const empties = Rules.emptyCells(next);
       if (empties.length > 2) {
         bubbleCell = empties[Math.floor(rng() * empties.length)];
@@ -690,7 +1070,8 @@ const Rules = {
     next.board[i] = null;
     let gain = 0, coinGain = 0;
     if (tableGain > 0) {
-      gain = Math.min(tableGain, CONFIG.supplyDailyCap - next.supplyEnergyToday);
+      gain = Math.min(Math.floor(tableGain * Rules.buffVal(next, "supplyMult", 1)),
+        CONFIG.supplyDailyCap - next.supplyEnergyToday);
       next.supplyEnergyToday += gain;
       next.energy = Math.min(CONFIG.energyHardCap, next.energy + gain);
     } else {
@@ -716,37 +1097,136 @@ const Rules = {
     const canDouble = double && o.kind !== "limited" &&
       o.coins >= CONFIG.doubleMinCoins && next.doubleUsed < CONFIG.doubleDailyMax;
     if (canDouble) next.doubleUsed++;
-    const coinsGain = o.coins * (canDouble ? 2 : 1);
+    let coinsGain = o.coins * (canDouble ? 2 : 1);
+    const boosted = (next.coinBoost || 1) > 1;
+    if (boosted) { coinsGain = Math.round(coinsGain * next.coinBoost); next.coinBoost = 1; }
     next.coins += coinsGain;
     next.totalCoinsEarned += coinsGain;
     next.delivers++;
-    const ev = { coinsGain, order: o, stageDone: false, offer: null, unlocked: null, energyGain: 0, doubled: canDouble, chests: 0 };
+    const ev = { coinsGain, order: o, stageDone: false, offer: null, unlocked: null, energyGain: 0, doubled: canDouble, chests: 0, boosted };
     if (next.delivers === CONFIG.freeOrders) {   // 首5单交完补满体力，新手包
-      next.energy = CONFIG.energyCap; ev.energyGain = CONFIG.energyCap;
+      next.energy = Rules.energyCap(next); ev.energyGain = next.energy;
     }
     if (next.delivers === 6) ev.unlocked = "B";
     next.stageProg++;
-    if (next.stageProg >= CONFIG.stagePoints[next.stage]) {
-      ev.stageDone = CONFIG.stages[next.stage];
-      next.chests = (next.chests || 0) + 1; ev.chests += 1;   // 盖章掉宝箱
-      next.stage++; next.stageProg = 0;
-      if (next.stage >= CONFIG.stages.length) {
-        const comp = Rules.company(next);
-        next.offers.push({ name: comp.name, tier: comp.tier, at: now });
-        next.chests = (next.chests || 0) + 1; ev.chests += 1; // Offer 再加一个
-        ev.offer = comp;
-        next.companyIdx++; next.stage = 0;
-        next.coins += CONFIG.offerCoins; next.totalCoinsEarned += CONFIG.offerCoins;
-        next.energy = Math.min(CONFIG.energyHardCap, next.energy + CONFIG.offerEnergy);
-        if (next.companyIdx === 1) ev.unlocked = "C";
-      } else if (next.delivers > CONFIG.freeOrders) {
-        next.energy = Math.min(CONFIG.energyHardCap, next.energy + CONFIG.stageEnergy);
-        ev.energyGain += CONFIG.stageEnergy;
-      }
+    if (next.stageProg >= CONFIG.stagePoints[next.stage])
+      Rules._completeStage(next, rng, now, ev);
+    /* 随机事件：每3-4单一次；撞上 Offer/面试关卡就顺延，别叠弹窗 */
+    if (!ev.offer && !ev.quiz && next.delivers >= 6 &&
+        next.delivers >= (next.nextEventAt || 6)) {
+      ev.event = Rules.pickFresh(CONFIG.events, next.eventSeen, rng);
+      next.nextEventAt = next.delivers + 3 + Math.floor(rng() * 2);
+    } else if (next.delivers >= (next.nextEventAt || 6)) {
+      next.nextEventAt = next.delivers + 2;
     }
     next.orders[slot] = Rules.nextOrder(next, rng, now);
     Rules.ensureCurrentSlot(next, rng);
     return { state: next, ev };
+  },
+  /* 盖章完成：推进阶段/发 Offer/触发面试关卡与 Offer 分支，deliver 与事件共用 */
+  _completeStage(next, rng, now, ev) {
+    ev.stageIdx = next.stage;
+    ev.companyIdx = next.companyIdx;
+    ev.stageDone = CONFIG.stages[next.stage];
+    next.chests = (next.chests || 0) + 1; ev.chests = (ev.chests || 0) + 1; // 盖章掉宝箱
+    next.stage++; next.stageProg = 0;
+    if (next.stage >= CONFIG.stages.length) {
+      const comp = Rules.company(next);
+      next.offers.push({ name: comp.name, tier: comp.tier, at: now });
+      next.chests = (next.chests || 0) + 1; ev.chests += 1; // Offer 再加一个
+      ev.offer = comp;
+      next.companyIdx++; next.stage = 0;
+      next.coins += CONFIG.offerCoins; next.totalCoinsEarned += CONFIG.offerCoins;
+      next.energy = Math.min(CONFIG.energyHardCap, next.energy + CONFIG.offerEnergy);
+      if (next.companyIdx === 1) ev.unlocked = "C";
+      ev.buffChoices = Rules.buffChoices(next, rng);   // Offer 分支二选一
+    } else {
+      if (next.delivers > CONFIG.freeOrders) {
+        const gain = CONFIG.stageEnergy + Rules.buffVal(next, "stageEnergyBonus", 0);
+        next.energy = Math.min(CONFIG.energyHardCap, next.energy + gain);
+        ev.energyGain = (ev.energyGain || 0) + gain;
+      }
+      /* 进入初面/复面：面试关卡三选一 */
+      if (next.stage === 2 || next.stage === 3) {
+        ev.quiz = Rules.pickFresh(CONFIG.quizzes, next.quizSeen, rng);
+        ev.quizStage = CONFIG.stages[next.stage];
+      }
+    }
+  },
+  /* 事件/答题后果统一结算，返回收益描述数组；stage 可能连带盖章/Offer */
+  applyFx(next, fx, rng, now, ev) {
+    const gains = [];
+    if (!fx) return gains;
+    if (fx.coins) {
+      const before = next.coins;
+      next.coins = Math.max(0, next.coins + fx.coins);
+      if (fx.coins > 0) next.totalCoinsEarned += fx.coins;
+      gains.push("🪙 " + (next.coins - before >= 0 ? "+" : "") + (next.coins - before));
+    }
+    if (fx.energy) {
+      const before = next.energy;
+      next.energy = Math.max(0, Math.min(CONFIG.energyHardCap, next.energy + fx.energy));
+      gains.push("⚡ " + (next.energy - before >= 0 ? "+" : "") + (next.energy - before));
+    }
+    if (fx.chest) { next.chests = (next.chests || 0) + fx.chest; gains.push("🎁 宝箱 +" + fx.chest); }
+    if (fx.material) {
+      next.materialBox.push(fx.material);
+      const p = Rules.parse(fx.material);
+      gains.push("📦 " + CONFIG.chains[p.c].items[p.l].name + " 进材料箱");
+    }
+    if (fx.boost) { next.coinBoost = Math.max(next.coinBoost || 1, fx.boost);
+      gains.push("🚀 下一单金币 ×" + fx.boost); }
+    if (fx.charge) {
+      ["A", "B", "C"].forEach(k => { next.genCharge[k] = CONFIG.genChargeMax[k]; });
+      next.genChargeAt = now; gains.push("🔋 生成器充能回满");
+    }
+    if (fx.refresh) {
+      next.orders.forEach((o, i) => {
+        if (o && o.kind !== "fixed" && o.kind !== "limited") {
+          const tpl = Rules.pickTemplate(next, rng, 0);
+          if (tpl) next.orders[i] = Rules.makeOrder(next, tpl, "random", rng);
+        }
+      });
+      Rules.ensureCurrentSlot(next, rng);
+      gains.push("🔄 订单已刷新");
+    }
+    if (fx.stage) {
+      next.stageProg += fx.stage;
+      gains.push("🔴 盖章进度 +" + fx.stage);
+      if (next.stageProg >= CONFIG.stagePoints[next.stage])
+        Rules._completeStage(next, rng, now, ev);
+    }
+    return gains;
+  },
+  /* 随机事件二选一结算（gamble 按 rng 判定） */
+  applyEventChoice(s, eventId, choiceIdx, rng, now) {
+    const evDef = CONFIG.events.find(e => e.id === eventId);
+    if (!evDef || !evDef.choices[choiceIdx]) return null;
+    const next = Rules.normalize(Rules.clone(s));
+    const choice = evDef.choices[choiceIdx];
+    const ev = { chests: 0, energyGain: 0 };
+    let text, fx = choice.fx, gambled = null;
+    if (choice.gamble) {
+      const win = rng() < choice.gamble.p;
+      gambled = win ? "win" : "lose";
+      fx = win ? choice.gamble.win : choice.gamble.lose;
+      text = win ? choice.gamble.winText : choice.gamble.loseText;
+    } else text = choice.result;
+    const gains = Rules.applyFx(next, fx, rng, now, ev);
+    next.eventsDone = (next.eventsDone || 0) + 1;
+    return { state: next, text, gains, ev, gambled };
+  },
+  /* 面试关卡答题：答对拿奖励，答错只少奖励（安慰金币）不惩罚 */
+  answerQuiz(s, quizId, choiceIdx, rng, now) {
+    const quiz = CONFIG.quizzes.find(q => q.id === quizId);
+    if (!quiz) return null;
+    const next = Rules.normalize(Rules.clone(s));
+    const correct = choiceIdx === quiz.a;
+    const ev = { chests: 0, energyGain: 0 };
+    const gains = Rules.applyFx(next, correct ? quiz.reward : { coins: 5 }, rng, now, ev);
+    next.quizDone = (next.quizDone || 0) + 1;
+    if (correct) next.quizRight = (next.quizRight || 0) + 1;
+    return { state: next, correct, text: correct ? quiz.right : quiz.wrong, gains, ev };
   },
   refreshOrder(s, slot, rng, now, payCoins) {
     const next = Rules.clone(s);
@@ -755,7 +1235,7 @@ const Rules = {
       next.coins -= CONFIG.refreshSkipCoins;
     }
     const tpl = Rules.pickTemplate(next, rng, 0) || CONFIG.templates[0];
-    next.orders[slot] = Rules.makeOrder(next, tpl, "random");
+    next.orders[slot] = Rules.makeOrder(next, tpl, "random", rng);
     next.refreshAt[slot] = now + CONFIG.refreshCooldownMs;
     Rules.ensureCurrentSlot(next, rng);
     return { state: next };
@@ -777,7 +1257,7 @@ const Rules = {
     if (slot < 0) return null;
     const tpl = Rules.pickTemplate(next, rng, 0, true) || Rules.pickTemplate(next, rng, 0);
     if (!tpl) return null;
-    next.orders[slot] = Rules.makeOrder(next, tpl, "random");
+    next.orders[slot] = Rules.makeOrder(next, tpl, "random", rng);
     return { state: next, slot };
   },
   workshopCost(s) { return 600 * (s.workshopLv + 1); },
@@ -796,7 +1276,7 @@ const Rules = {
     return { state: next };
   },
   adEnergy(s, todayStr) {
-    if (s.energy >= CONFIG.adEnergyOnlyBelow) return null;  // 只在低体力时出现
+    if (s.energy >= Rules.energyCap(s)) return null;  // 只在低体力时出现
     const next = Rules.clone(s);
     if (next.adEnergyDate !== todayStr) { next.adEnergyDate = todayStr; next.adEnergyUsed = 0; }
     if (next.adEnergyUsed >= CONFIG.adEnergyDailyMax) return null;
@@ -971,7 +1451,7 @@ function hintText() {
   if (ready !== undefined) return "✅ 有订单可以交付了，点绿色按钮交单盖章";
   if (state.energy <= 0) {
     const used = state.adEnergyDate === todayStr() ? state.adEnergyUsed : 0;
-    const waitSec = Math.max(1, Math.ceil((CONFIG.regenMs - (Date.now() - state.lastRegenAt)) / 1000));
+    const waitSec = Math.max(1, Math.ceil((Rules.regenMs(state) - (Date.now() - state.lastRegenAt)) / 1000));
     if (used >= CONFIG.adEnergyDailyMax)
       return "⚡ 体力用完，广告次数已用完；" + waitSec + " 秒回 1 点，合成交单不受影响";
     return "⚡ 体力用完：看广告 +30，或等 " + waitSec + " 秒回 1 点";
@@ -988,13 +1468,16 @@ function render() {
   Rules.applyRegen(state, Date.now());
   $("energy").firstChild.textContent = state.energy;
   $("energy").className = state.energy <= 5 ? "low" : "";
-  const waitSec = state.energy >= CONFIG.energyCap ? 0 :
-    Math.ceil((CONFIG.regenMs - (Date.now() - state.lastRegenAt)) / 1000);
-  $("energySub").textContent = state.energy >= CONFIG.energyCap ? "体力已满" : "+" + waitSec + "秒回1";
+  const eCap = Rules.energyCap(state);
+  const waitSec = state.energy >= eCap ? 0 :
+    Math.ceil((Rules.regenMs(state) - (Date.now() - state.lastRegenAt)) / 1000);
+  $("energySub").textContent = state.energy >= eCap ? "体力已满" : "+" + waitSec + "秒回1";
   $("coins").firstChild.textContent = state.coins;
   const comp = Rules.company(state);
   $("companyName").textContent = "🎯 " + comp.name + "（" + comp.tier + "）";
-  $("companySub").textContent = "已拿 " + state.offers.length + " 个 Offer · 工坊 Lv." + state.workshopLv;
+  const buffDef = Rules.buffDef(state);
+  $("companySub").textContent = comp.persona + " · 已拿 " + state.offers.length + " 个 Offer" +
+    (buffDef ? " · " + buffDef.ico + buffDef.name : "");
   $("stamps").innerHTML = CONFIG.stages.map((name, i) => {
     const cls = i < state.stage ? "done" : (i === state.stage ? "now" : "");
     return '<div class="stamp ' + cls + '">' + (i < state.stage ? "✓ " : "") + name + "</div>";
@@ -1025,7 +1508,7 @@ function render() {
     const cd = state.refreshAt[slot] - Date.now();
     const refreshLabel = cd > 0 ? "🔄" + Math.ceil(cd / 60000) + "分" : "🔄换单";
     oh += '<div class="order' + (ready ? " ready" : "") + (o.kind === "limited" ? " limited" : "") + '">' + tag +
-      '<div class="from">' + o.from + " 的委托</div>" +
+      '<div class="from">' + o.from + " 的委托" + (o.flavor ? " · " + o.flavor : "") + "</div>" +
       '<div class="title">' + o.title + "</div>" +
       '<div class="needs">' + needs + "</div>" +
       '<div class="foot"><button class="deliverBtn" data-deliver="' + slot + '"' +
@@ -1067,7 +1550,7 @@ function render() {
     $("recycleBtn").innerHTML = "回收 +" + '<span class="coinIco">¥</span>' + Rules.recycleCoins(sel.c, sel.l);
     $("useBtn").disabled = sel.c !== "C";
     if (sel.c === "C") {
-      const g = Rules.supplyGain(sel.l);
+      const g = Math.floor(Rules.supplyGain(sel.l) * Rules.buffVal(state, "supplyMult", 1));
       $("useBtn").innerHTML = g > 0 ? "使用 +⚡" + g : "使用 +" + '<span class="coinIco">¥</span>' + Rules.recycleCoins(sel.c, sel.l);
     } else $("useBtn").textContent = "使用";
   } else {
@@ -1139,8 +1622,8 @@ function showAd(rewardText, onDone) {
 function energyModal() {
   const usedToday = state.adEnergyDate === todayStr() ? state.adEnergyUsed : 0;
   const left = CONFIG.adEnergyDailyMax - usedToday;
-  const waitSec = Math.max(1, Math.ceil((CONFIG.regenMs - (Date.now() - state.lastRegenAt)) / 1000));
-  const fullMin = Math.max(1, CONFIG.energyCap - state.energy);
+  const waitSec = Math.max(1, Math.ceil((Rules.regenMs(state) - (Date.now() - state.lastRegenAt)) / 1000));
+  const fullMin = Math.max(1, Math.ceil((Rules.energyCap(state) - state.energy) * Rules.regenMs(state) / 60000));
   showModal("<h2>⚡ 体力不足</h2><p>合成和交单不用体力，只有拿新材料要。" +
     "棋盘上的半成品先合完，或者补一点体力继续。</p>" +
     (left <= 0 ? "<p>今日广告补体力次数已用完，明天恢复。<br>⏳ " + waitSec +
@@ -1168,6 +1651,8 @@ function milestoneCard(title, line1, line2) {
   const comp = Rules.company(state);
   return '<div class="offerCard"><p style="font-size:12px;color:#a97c3f;margin:0">录用工坊 · 战绩卡</p>' +
     "<h2>" + title + "</h2><p>" + line1 + "</p><p>" + line2 + "</p>" +
+    (Rules.buffDef(state) ? "<p>当前打法：" + Rules.buffDef(state).ico + " " +
+      Rules.buffDef(state).name + "</p>" : "") +
     "<p>累计交单 " + state.delivers + " · 已拿 Offer " + state.offers.length +
     " · 最高材料 " + state.maxItem.A + " 级</p>" +
     '<div class="seal">录用</div><p style="font-size:11px;color:#c9b083">截图分享给朋友 · 游戏内公司均为虚构</p></div>';
@@ -1183,26 +1668,102 @@ function offerModal(ev) {
   const nextGoals = "<br>🎯 下一目标：冲击 <b>" + nextComp.name + "</b>（" + nextComp.tier + "）" +
     "<br>🏆 Offer 墙进度 " + state.offers.length + " / " + CONFIG.companies.length +
     "<br>📅 明天有 3 单新委托，含 1 单今日精选（次日自动换新，没做完不罚）";
+  const choices = (ev.buffChoices || Rules.buffChoices(state, rng))
+    .map(id => CONFIG.buffs.find(b => b.id === id)).filter(Boolean);
   showModal(milestoneCard(title, line1,
+    (ev.offer.offerLine ? "「" + ev.offer.offerLine + "」<br>" : "") +
     "奖励 🪙" + CONFIG.offerCoins + " + ⚡" + CONFIG.offerEnergy +
     (ev.unlocked === "C" ? "<br>🔓 解锁新生成器：补给站（状态补给链，兑换体力有每日上限）" : "") +
     nextGoals) +
-    '<button class="bigBtn" id="offerNext">' + (isFirst ? "试岗开始，冲下一家" : "下一家公司，继续冲") + "</button>");
+    "<p><b>下一家公司，你打算怎么打？</b>选一种打法，陪你打完下一家。</p>" +
+    choices.map((b, i) => '<button class="bigBtn" id="buffBtn' + i + '" data-buff="' + b.id + '">' + b.ico + " " + b.name +
+      '<span class="choiceHint">' + b.desc + "</span></button>").join("") +
+    '<button class="ghostBtn" id="offerNext">先不选，继续冲</button>');
+  choices.forEach((b, i) => {
+    const btn = $("buffBtn" + i);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const r = Rules.chooseBuff(state, b.id);
+      if (r) { state = r.state; save(); render();
+        toast(r.def.ico + " 打法已定：" + r.def.name); }
+      hideModal();
+    });
+  });
   $("offerNext").addEventListener("click", hideModal);
+}
+/* 随机事件：二选一，选完立刻看后果 */
+let pendingEvent = null;
+function eventModal(evDef) {
+  sfx.bubble();
+  showModal("<h2>" + evDef.ico + " " + evDef.title + "</h2>" +
+    '<p class="evBody">' + evDef.body + "</p>" +
+    evDef.choices.map((c, i) => '<button class="' + (i === 0 ? "bigBtn" : "ghostBtn") +
+      '" id="evChoice' + i + '">' + c.label +
+      '<span class="choiceHint">' + c.hint + "</span></button>").join(""));
+  evDef.choices.forEach((c, i) => {
+    $("evChoice" + i).addEventListener("click", () => {
+      const r = Rules.applyEventChoice(state, evDef.id, i, rng, Date.now());
+      if (!r) { hideModal(); return; }
+      state = r.state; save(); render();
+      resultModal(evDef.ico + " " + evDef.title, r.text, r.gains, r.ev);
+    });
+  });
+}
+/* 面试关卡：进入初面/复面时三选一 */
+function quizModal(quiz, stageName) {
+  sfx.stamp();
+  showModal("<h2>🎤 " + (stageName || "面试") + "现场</h2>" +
+    '<p class="evBody">' + quiz.q + "</p>" +
+    quiz.opts.map((o, i) => '<button class="ghostBtn" id="quizOpt' + i + '">' +
+      "ABC"[i] + ". " + o + "</button>").join("") +
+    '<p style="font-size:12px;color:#a97c3f">答对有奖励，答错不惩罚，只少拿一点</p>');
+  quiz.opts.forEach((o, i) => {
+    $("quizOpt" + i).addEventListener("click", () => {
+      const r = Rules.answerQuiz(state, quiz.id, i, rng, Date.now());
+      if (!r) { hideModal(); return; }
+      state = r.state; save(); render();
+      if (r.correct) sfx.deliver(); else sfx.deny();
+      resultModal(r.correct ? "✅ 答得漂亮" : "😅 差点意思", r.text, r.gains, r.ev);
+    });
+  });
+}
+/* 事件/答题结果：点掉就走；若连带盖章/Offer/面试，接着弹 */
+function resultModal(title, text, gains, ev) {
+  showModal("<h2>" + title + "</h2>" + '<p class="evBody">' + text + "</p>" +
+    (gains && gains.length ? '<p class="gainLine">' + gains.join(" · ") + "</p>" : "") +
+    '<button class="bigBtn" id="resultOk">继续</button>');
+  $("resultOk").addEventListener("click", () => {
+    hideModal();
+    if (ev && ev.offer) { offerModal(ev); return; }
+    if (ev && ev.quiz) { quizModal(ev.quiz, ev.quizStage); return; }
+    if (pendingEvent) { const e = pendingEvent; pendingEvent = null; eventModal(e); return; }
+    if (ev && ev.stageDone) toast(stageLineToast(ev));
+  });
+}
+function stageLineToast(ev) {
+  const comp = CONFIG.companies[Math.min(ev.companyIdx || 0, CONFIG.companies.length - 1)];
+  const line = comp.stageLines && ev.stageIdx !== undefined ? comp.stageLines[ev.stageIdx] : "";
+  return "🔴 「" + ev.stageDone + "」盖章通过！" + (line ? " " + line : "") +
+    (ev.energyGain ? " ⚡+" + ev.energyGain : "");
 }
 function afterDeliver(ev) {
   const img = $("customerImg"); if (img) img.classList.add("happy");
   sfx.deliver();
   let msg = "交付成功 🪙+" + ev.coinsGain;
+  if (ev.boosted) msg += "（事件加成已生效）";
   if (ev.chests) msg += "，🎁 宝箱 +" + ev.chests;
   if (state.delivers === CONFIG.freeOrders) msg += "，新手体力包已补满 ⚡";
   if (ev.unlocked === "B") msg += "，🔓 解锁技能课生成器！";
   toast(msg);
   if (ev.offer) { setTimeout(() => offerModal(ev), 450); }
+  else if (ev.quiz) {
+    if (ev.event) pendingEvent = ev.event;
+    setTimeout(() => quizModal(ev.quiz, ev.quizStage), 450);
+  }
+  else if (ev.event) { setTimeout(() => eventModal(ev.event), 450); }
   else if (ev.stageDone) {
     sfx.stamp();
-    setTimeout(() => toast("🔴 「" + ev.stageDone + "」盖章通过！" +
-      (ev.energyGain ? " ⚡+" + ev.energyGain : "")), 500);
+    setTimeout(() => toast(stageLineToast(ev)), 500);
   }
 }
 function doDeliver(slot, double) {
@@ -1598,6 +2159,7 @@ window.__game = {
   get state() { return state; },
   get dragActive() { return dragActive; },
   clickCell, clickGen, deliverFlow, doDeliver, energyModal, offlineFlow, afterAction, doMerge,
+  eventModal, quizModal, offerModal,
   dropCellAt,
   setState(s) { state = s; selected = -1; render(); },
   Rules, CONFIG
