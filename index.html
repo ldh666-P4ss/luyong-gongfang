@@ -9,7 +9,7 @@
 html,body{margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#6B4423;min-height:100vh;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:linear-gradient(180deg,#FFF3D6,#FFE3B3)}
 #bgLayer{position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center top;opacity:.55}
-#app{max-width:430px;margin:0 auto;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+#app{max-width:430px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 button{font-family:inherit;transition:transform .09s}
 button:active:not(:disabled){transform:scale(.95)}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -18,7 +18,8 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .res span{position:relative;background:#FFFBF0;border:2px solid #E8C07A;border-radius:999px;padding:4px 10px 4px 22px;min-width:70px;text-align:center;box-shadow:0 2px 0 #d9a45b}
 .res span:before{position:absolute;left:-7px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 5px rgba(160,100,25,.4)}
 #energy:before{content:"⚡";background:radial-gradient(circle at 35% 30%,#ffe98a,#FFC93C 70%)}
-#coins:before{content:"🪙";background:radial-gradient(circle at 35% 30%,#fff3b0,#f5a623 72%)}
+#coins:before{content:"¥";color:#8a5a00;font-weight:900;background:radial-gradient(circle at 35% 30%,#ffe98a,#f5a623 72%);box-shadow:inset 0 0 0 2px rgba(217,138,31,.65),0 2px 5px rgba(160,100,25,.4)}
+.coinIco{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#f5a623 72%);border:1.5px solid #d98a1f;box-shadow:inset 0 0 0 1.5px rgba(217,138,31,.55);color:#8a5a00;font-size:10px;font-weight:900;line-height:1;vertical-align:-3px}
 .res span.low{background:#ffe1e1;border-color:#FF5A5A;color:#c22e2e}
 .res small{display:block;font-size:9px;font-weight:700;color:#a97c3f;line-height:1}
 #stageBar{margin-top:9px;background:rgba(255,251,240,.95);border:2px solid #D9A45B;border-radius:16px;padding:6px 10px;box-shadow:0 3px 0 #c98d42}
@@ -149,38 +150,42 @@ h1{font-size:17px;margin:0;letter-spacing:2px;color:#7a4a16;white-space:nowrap;b
 .genBtn .chargeFill{height:100%;background:#fff;border-radius:99px;transition:width .3s}
 .tag.rush{background:#f08a4b}
 footer{text-align:center;font-size:11px;color:#a97c3f;margin-top:10px;font-weight:700}
-/* 手机一屏压缩：850 以下紧凑排版，760 以下收起装修条/委托人、棋盘按视口高限宽 */
+/* 手机一屏：棋盘撑满宽度当主角，其他区让高；提示条并入 selInfo */
 @media(max-height:850px){
-#app{padding-top:6px;padding-bottom:6px}
-h1{font-size:15px;padding:4px 9px}.res span{padding:3px 8px 3px 20px;font-size:14px}.res small{display:none}
-#stageBar{margin-top:6px;padding:4px 9px}#companyLine{font-size:12px}
-#stamps{margin-top:3px}.stamp{padding:1px 0;font-size:10px}
-#stageProg{height:5px;margin-top:4px}
-#decor{margin-top:5px;padding:2px 8px}#decor .dItem{font-size:14px}#decor .dTitle{font-size:9px}
-#orders{margin-top:11px;gap:6px}#customerImg{width:36px;max-height:90px;object-fit:contain}
-.need .needNm{display:none}
-.order{padding:5px 6px;gap:2px}.order .title{display:none}
-.need{font-size:10px}.need img{width:20px;height:20px}
-#hint{margin-top:6px;min-height:24px;padding:3px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#boardWrap{margin-top:6px;padding:6px;width:min(100%,calc((100dvh - 478px)*0.97));margin-left:auto;margin-right:auto}
-#selBar{margin-top:6px;min-height:34px;height:34px}
-#selInfo{font-size:11px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.smallBtn{padding:0 9px;font-size:12px;white-space:nowrap}
-#stash{margin-top:6px}.stashSlot{min-height:36px}.stashSlot img.ico{width:24px;height:24px}.stashSlot .nm{display:none}
-#gens{margin-top:6px}
-.genBtn{padding:5px 4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:5px}
-.genBtn .gIcoImg{width:30px;height:30px;margin:0}.genBtn .gIco{font-size:20px}
-.genBtn .gNm{font-size:12px;margin:0}.genBtn .gSub{font-size:9px;flex-basis:100%}
-.genBtn .chargeBar{flex-basis:100%;margin-top:3px}
-#nav{margin-top:6px}.navBtn{padding:6px 1px;font-size:10px;white-space:nowrap}
-footer{display:none}}
-@media(max-height:760px){
+#app{padding-top:5px;padding-bottom:5px}
+h1{font-size:14px;padding:3px 8px}.res{gap:10px}.res span{padding:2px 8px 2px 20px;font-size:13px;min-width:62px}.res small{display:none}
+#stageBar{margin-top:5px;padding:3px 8px}#companyLine{font-size:11px;line-height:1.35}
+#stamps{margin-top:2px}.stamp{padding:0;font-size:10px;line-height:1.6}
+#stageProg{display:none}
 #decor{display:none}#customerImg{display:none}
-#boardWrap{width:min(100%,calc((100dvh - 440px)*0.97))}
-.cell .nm{display:none}.cell img.ico{height:88%}.cell .ico{font-size:20px}
-.stashSlot{min-height:32px}#stash .sTitle{display:none}
-.genBtn .gIcoImg{width:26px;height:26px}
-.navBtn{padding:5px 2px;font-size:10px}}
+#orders{margin-top:10px;gap:6px}
+.need .needNm{display:none}
+.order{padding:4px 5px;gap:2px}.order .title{display:none}.order .from{font-size:9px;line-height:1.3}
+.need{font-size:10px;padding:0 4px 0 1px}.need img{width:18px;height:18px}
+#hint{display:none}
+#boardWrap{margin-top:5px;padding:5px;width:100%}
+#board{gap:4px}
+#selBar{margin-top:5px;min-height:32px;gap:5px}
+#selInfo{font-size:11px;padding:3px 8px;line-height:1.3}
+.smallBtn{padding:0 7px;font-size:11px;white-space:nowrap}
+#stash{margin-top:5px;gap:5px}.stashSlot{min-height:30px}.stashSlot img.ico{width:22px;height:22px}.stashSlot .nm{display:none}
+#gens{margin-top:5px;gap:5px}
+.genBtn{padding:4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:4px}
+.genBtn .gIcoImg{width:26px;height:26px;margin:0}.genBtn .gIco{font-size:18px}
+.genBtn .gNm{font-size:12px;margin:0}.genBtn .gSub{font-size:9px;flex-basis:100%;line-height:1.25}
+.genBtn .chargeBar{flex-basis:100%;margin-top:2px;height:4px}
+#nav{margin-top:5px;gap:5px}.navBtn{padding:5px 1px;font-size:10px;white-space:nowrap}
+footer{display:none}}
+@media(max-height:800px){
+.cell .nm{display:none}.cell img.ico{height:88%}.cell .ico{font-size:20px}}
+@media(max-height:720px){
+.cell{aspect-ratio:1.28}
+#stash .sTitle{display:none}.stashSlot{min-height:28px}
+.genBtn .gIcoImg{width:22px;height:22px}
+#orders{margin-top:8px}
+.navBtn{padding:3px 1px}}
+@media(min-height:820px){
+.cell{aspect-ratio:1}}
 </style>
 </head>
 <body>
@@ -960,7 +965,7 @@ function hintText() {
     if (Rules.canDeliver(state, 0)) return "👆 点订单上的「交付」，交出第一单！";
     const pair = Rules.findPair(state);
     if (pair) return "👆 点一张便签，再点另一张便签，合成笔记本";
-    return "你是求职者，点材料箱拿新材料，两个一样的合成更高级";
+    return "点材料箱拿材料，两个一样的合成更高级";
   }
   const ready = [0, 1, 2].find(i => Rules.canDeliver(state, i));
   if (ready !== undefined) return "✅ 有订单可以交付了，点绿色按钮交单盖章";
@@ -968,9 +973,8 @@ function hintText() {
     const used = state.adEnergyDate === todayStr() ? state.adEnergyUsed : 0;
     const waitSec = Math.max(1, Math.ceil((CONFIG.regenMs - (Date.now() - state.lastRegenAt)) / 1000));
     if (used >= CONFIG.adEnergyDailyMax)
-      return "⚡ 体力用完了，今日广告补体力次数已用完（明天恢复）；" + waitSec + " 秒后回 1 点，约 " +
-        Math.ceil((CONFIG.energyCap - state.energy)) + " 分钟回满，合成交单不受影响";
-    return "⚡ 体力用完了：看广告 +30，或等 " + waitSec + " 秒回 1 点，合成交单不受影响";
+      return "⚡ 体力用完，广告次数已用完；" + waitSec + " 秒回 1 点，合成交单不受影响";
+    return "⚡ 体力用完：看广告 +30，或等 " + waitSec + " 秒回 1 点";
   }
   if (Rules.emptyCells(state).length < 4) return "棋盘快满了，先合成或回收低级物品";
   const pair = Rules.findPair(state);
@@ -978,7 +982,7 @@ function hintText() {
     const p = Rules.parse(state.board[pair[0]]);
     return "有两件「" + CONFIG.chains[p.c].items[p.l].name + "」可以合成";
   }
-  return "拖拽或点选合成，照订单需求交单；气泡戳破有惊喜";
+  return "拖拽或点选合成，照订单交单";
 }
 function render() {
   Rules.applyRegen(state, Date.now());
@@ -1025,7 +1029,7 @@ function render() {
       '<div class="title">' + o.title + "</div>" +
       '<div class="needs">' + needs + "</div>" +
       '<div class="foot"><button class="deliverBtn" data-deliver="' + slot + '"' +
-      (ready ? "" : " disabled") + ">交付 🪙" + o.coins + "</button>" +
+      (ready ? "" : " disabled") + ">交付 <span class='coinIco'>¥</span>" + o.coins + "</button>" +
       '<button class="refreshBtn" data-refresh="' + slot + '">' + refreshLabel + "</button></div></div>";
   });
   $("orders").innerHTML = oh;
@@ -1040,7 +1044,7 @@ function render() {
       const bp = Rules.parse(bub.key), bit = CONFIG.chains[bp.c].items[bp.l];
       const left = Math.max(0, Math.ceil((bub.exp - Date.now()) / 1000));
       return '<div class="cell bubble" data-cell="' + i + '">' + itemHTML(bp.c, bp.l) +
-        '<span class="nm">' + bit.name + '</span><span class="bCost">🫧戳破🪙' +
+        '<span class="nm">' + bit.name + '</span><span class="bCost">🫧戳破<span class="coinIco">¥</span>' +
         Rules.bubbleCost(bub.key) + " · " + left + "s</span></div>";
     }
     if (!cell) return '<div class="cell" data-cell="' + i + '"></div>';
@@ -1057,17 +1061,17 @@ function render() {
   const sel = selected >= 0 ? Rules.parse(state.board[selected] || "") : null;
   if (sel) {
     const it = CONFIG.chains[sel.c].items[sel.l];
-    $("selInfo").innerHTML = itemHTML(sel.c, sel.l) + " " + it.name + "（" + CONFIG.chains[sel.c].name + " " + sel.l + "级）" +
-      (sel.l < Rules.maxLv(sel.c) ? "，再来一件合成「" + CONFIG.chains[sel.c].items[sel.l + 1].name + "」" : "，已是顶级！");
+    $("selInfo").innerHTML = itemHTML(sel.c, sel.l) + " " + it.name + " Lv" + sel.l +
+      (sel.l < Rules.maxLv(sel.c) ? "，再来一件合「" + CONFIG.chains[sel.c].items[sel.l + 1].name + "」" : "，已顶级！");
     $("recycleBtn").disabled = false;
-    $("recycleBtn").textContent = "回收 +🪙" + Rules.recycleCoins(sel.c, sel.l);
+    $("recycleBtn").innerHTML = "回收 +" + '<span class="coinIco">¥</span>' + Rules.recycleCoins(sel.c, sel.l);
     $("useBtn").disabled = sel.c !== "C";
     if (sel.c === "C") {
       const g = Rules.supplyGain(sel.l);
-      $("useBtn").textContent = g > 0 ? "使用 +⚡" + g : "使用 +🪙" + Rules.recycleCoins(sel.c, sel.l);
+      $("useBtn").innerHTML = g > 0 ? "使用 +⚡" + g : "使用 +" + '<span class="coinIco">¥</span>' + Rules.recycleCoins(sel.c, sel.l);
     } else $("useBtn").textContent = "使用";
   } else {
-    $("selInfo").textContent = "点一个物品，再点同级的合成；点空格移动";
+    $("selInfo").textContent = hintText();
     $("recycleBtn").disabled = true; $("useBtn").disabled = true;
     $("recycleBtn").textContent = "回收";
   }
